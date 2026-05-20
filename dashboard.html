@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+
+  <title>Dashboard</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body class="bg-slate-950 text-white">
+
+  <div class="flex">
+
+    <!-- SIDEBAR -->
+
+    <aside class="w-72 h-screen bg-slate-900 p-6">
+
+      <h1 class="text-3xl font-bold text-violet-500 mb-10">
+        RealMente
+      </h1>
+
+      <nav class="space-y-4">
+
+        <a href="#" class="block bg-violet-600 p-3 rounded-xl">
+          Dashboard
+        </a>
+
+        <a href="crud.html" class="block p-3 rounded-xl hover:bg-slate-800">
+          Relatos
+        </a>
+
+      </nav>
+
+    </aside>
+
+    <!-- CONTENT -->
+
+    <main class="flex-1 p-10">
+
+      <div class="flex justify-between items-center mb-10">
+
+        <div>
+          <h2 class="text-4xl font-bold">
+            Dashboard
+          </h2>
+
+          <p class="text-slate-400">
+            Monitoramento emocional dos usuários
+          </p>
+        </div>
+
+        <div
+          class="bg-slate-900 px-5 py-3 rounded-xl"
+          id="quote"
+        >
+          Carregando frase...
+        </div>
+
+      </div>
+
+      <!-- CARDS -->
+
+      <section class="grid grid-cols-4 gap-6 mb-10">
+
+        <div class="bg-slate-900 p-6 rounded-2xl">
+          <p class="text-slate-400">Usuários</p>
+          <h3 class="text-4xl font-bold mt-2">120</h3>
+        </div>
+
+        <div class="bg-slate-900 p-6 rounded-2xl">
+          <p class="text-slate-400">Relatos Hoje</p>
+          <h3 class="text-4xl font-bold mt-2">32</h3>
+        </div>
+
+        <div class="bg-slate-900 p-6 rounded-2xl">
+          <p class="text-slate-400">Humor Médio</p>
+          <h3 class="text-4xl font-bold mt-2">7.8</h3>
+        </div>
+
+        <div class="bg-slate-900 p-6 rounded-2xl">
+          <p class="text-slate-400">Ansiedade</p>
+          <h3 class="text-4xl font-bold mt-2">5.2</h3>
+        </div>
+
+      </section>
+
+      <!-- CHARTS -->
+
+      <section class="grid grid-cols-2 gap-8">
+
+        <div class="bg-slate-900 p-6 rounded-2xl">
+          <h3 class="text-2xl mb-4 font-semibold">
+            Humor da Semana
+          </h3>
+
+          <canvas id="lineChart"></canvas>
+        </div>
+
+        <div class="bg-slate-900 p-6 rounded-2xl">
+          <h3 class="text-2xl mb-4 font-semibold">
+            Distribuição Emocional
+          </h3>
+
+          <canvas id="pieChart"></canvas>
+        </div>
+
+      </section>
+
+    </main>
+
+  </div>
+
+  <script src="./assets/js/dashboard.js"></script>
+
+</body>
+</html>

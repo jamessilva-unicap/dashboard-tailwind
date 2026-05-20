@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+
+  <meta charset="UTF-8"/>
+
+  <meta name="viewport"
+        content="width=device-width, initial-scale=1.0"/>
+
+  <title>CRUD</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+
+</head>
+
+<body class="bg-slate-950 text-white p-10">
+
+  <div class="max-w-4xl mx-auto">
+
+    <div class="flex justify-between items-center mb-10">
+
+      <h1 class="text-4xl font-bold">
+        Relatos
+      </h1>
+
+      <a
+        href="dashboard.html"
+        class="bg-violet-600 px-5 py-3 rounded-xl"
+      >
+        Voltar
+      </a>
+
+    </div>
+
+    <!-- FORM -->
+
+    <form id="relatoForm"
+          class="bg-slate-900 p-6 rounded-2xl mb-8 space-y-4">
+
+      <input
+        type="text"
+        id="titulo"
+        placeholder="Título"
+        class="w-full p-3 rounded-xl bg-slate-800"
+      />
+
+      <textarea
+        id="descricao"
+        placeholder="Descrição"
+        class="w-full p-3 rounded-xl bg-slate-800 h-40"
+      ></textarea>
+
+      <button
+        class="bg-violet-600 px-6 py-3 rounded-xl"
+      >
+        Salvar
+      </button>
+
+    </form>
+
+    <!-- LISTA -->
+
+    <div
+      id="listaRelatos"
+      class="space-y-4"
+    ></div>
+
+  </div>
+
+  <script src="./assets/js/crud.js"></script>
+
+</body>
+</html>
