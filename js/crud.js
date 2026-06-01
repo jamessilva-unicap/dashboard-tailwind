@@ -1,5 +1,5 @@
-const APP_ID = process.env.BACK4APP_APP_ID;
-const REST_KEY = process.env.BACK4APP_REST_KEY;
+const APP_ID = window.env.BACK4APP_APP_ID;
+const REST_KEY = window.env.BACK4APP_REST_KEY;
 
 const HEADERS = {
     "X-Parse-Application-Id": APP_ID,
