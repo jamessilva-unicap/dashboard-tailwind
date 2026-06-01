@@ -8,90 +8,11 @@ const HEADERS = {
 };
 
 const URL_API = "https://parseapi.back4app.com/classes/Relato";
-
-const lista = document.getElementById("listaRelatos")
-
-const relatos = []
-
-function renderizarRelatos() {
-  try {
-    const response = await fetch(URL_API, { method: "GET", headers: HEADERS });
-    const data = await response.json();
-
-    const relatos = data.results || [];
-    lista.innerHTML = "";
-
-    if (relatos.length === 0) {
-      lista.innerHTML = "<p class='text-slate-400 text-center'>Nenhum relato encontrado.</p>";
-      return;
-    }
-
-    relatos.forEach((relato) => {
-      lista.innerHTML += ` 
-              <div class="bg-slate-900 p-5 rounded-2xl">
-                <div class="flex justify-between items-start">
-                  <div>
-                    <h2 class="text-2xl font-bold">${relato.titulo}</h2>
-                    <p class="text-slate-400 mt-2">${relato.descricao}</p>
-                  </div>
-                  <button
-                    onclick="deletarRelato('${relato.objectId}')"
-                    class="bg-red-500 hover:bg-red-600 transition-all px-4 py-2 rounded-xl text-sm font-semibold"
-                  >
-                    Excluir
-                  </button>
-                </div>
-              </div>
-            `;
-    });
-  } catch (error) {
-    console.error("Erro ao carregar relatos:", error);
-  }
-}
-
-document
-  .getElementById("relatoForm")
-  .addEventListener("submit", (e) => {
-
-    e.preventDefault()
-
-    const titulo =
-      document.getElementById("titulo").value
-
-    const descricao =
-      document.getElementById("descricao").value
-
-    relatos.push({
-      titulo,
-      descricao
-    })
-
-    renderizarRelatos()
-
-  })
-
-function deletarRelato(index) {
-
-  relatos.splice(index, 1)
-
-  renderizarRelatos()
-
-}
-const APP_ID = process.env.BACK4APP_APP_ID;
-const REST_KEY = process.env.BACK4APP_REST_KEY;
-
-const HEADERS = {
-    "X-Parse-Application-Id": APP_ID,
-    "X-Parse-REST-API-Key": REST_KEY,
-    "Content-Type": "application/json"
-};
-
-const URL_API = "https://parseapi.back4app.com/classes/Relato";
 const lista = document.getElementById("listaRelatos");
 const feedback = document.getElementById("feedbackMessage");
 
 function mostrarFeedback(mensagem, sucesso) {
-    feedback.innerText = mensagem;
+    feedback.innerText = mensaje;
     feedback.classList.remove("hidden", "bg-green-600", "bg-red-600");
     feedback.classList.add(sucesso ? "bg-green-600" : "bg-red-600");
     
